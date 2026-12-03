@@ -1,7 +1,7 @@
 ---
 title: "Matriks Pengetahuan: Konsep Bisnis Inti"
 type: "hub"
-source_hash: "130cdcc7afe2"
+source_hash: "7c1c91e5fe51"
 tags:
   - concepts
   - knowledge-matrix
@@ -115,6 +115,8 @@ Tabel di bawah ini menyediakan akses langsung ke seluruh kerangka bisnis dan ala
 | **[[concepts/organizational-health-index\|Organizational Health Index (OHI)]]**                                                                     | MK1 &amp; MK4 &amp; Rabuan                     | Kerangka analitis inti dan mekanisme strategis                                                       | `✅ Aktif` |
 | **[[concepts/artificial-neural-network\|Artificial Neural Networks &amp; Backpropagation]]**                                                        | MK6                                            | Kerangka analitis inti dan mekanisme strategis                                                       | `✅ Aktif` |
 | **[[concepts/convolutional-neural-network\|Convolutional Neural Networks (CNN) &amp; Transfer Learning]]**                                          | MK6                                            | Kerangka analitis inti dan mekanisme strategis                                                       | `✅ Aktif` |
+| **[[concepts/infrastructure-asset-recycling\|Infrastructure Asset Recycling &amp; Two-Speed Concession Portfolio Management]]**                     | Rabuan &amp; MK2 &amp; MK3 &amp; MK4           | Kerangka analitis inti dan mekanisme strategis                                                       | `✅ Aktif` |
+| **[[concepts/technology-sovereignty-and-valley-of-death\|Technology Sovereignty, Innovation Valley of Death &amp; Industrial Offset Strategy]]**    | Rabuan &amp; MK2 &amp; MK4 &amp; MK5           | Kerangka analitis inti dan mekanisme strategis                                                       | `✅ Aktif` |
 
 ---
 

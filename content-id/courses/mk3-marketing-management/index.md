@@ -3,7 +3,7 @@ title: "MK 3: Marketing Management"
 course: "Marketing Management"
 course_code: "MK3"
 type: "course-overview"
-source_hash: "d35d11b90b96"
+source_hash: "7c731f9dd67d"
 tags:
   - MK3
   - marketing-management
@@ -37,6 +37,11 @@ tags:
     </div>
   </div>
 </div>
+
+> [!TIP] Portal Kelas Resmi
+>
+> - **Google Classroom**: [Buka Tugas &amp; Aliran Kelas MK 3](https://classroom.google.com/u/1/c/ODc3MjY3MDc4NzQ1)
+> - **Repositori Drive Kelas**: [Jelajahi Folder Drive MK 3](https://drive.google.com/drive/folders/1bWqyQgjIw9lTHRvTBJ_H3UGoqXa9JYmfgDj6cpXJZqjFq440q8RMTOR5U-KSk3_E9ov_pdSw?authuser=1)
 
 ## 🗺️ Kurikulum 14 Minggu & Matriks Satelit
 

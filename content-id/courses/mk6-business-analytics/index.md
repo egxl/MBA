@@ -3,7 +3,7 @@ title: "MK 6: Applied Business Analytics"
 course: "Applied Business Analytics"
 course_code: "MK6"
 type: "course-overview"
-source_hash: "7e85620a6203"
+source_hash: "b2e9ffe53a14"
 tags:
   - MK6
   - business-analytics
@@ -37,6 +37,11 @@ tags:
     </div>
   </div>
 </div>
+
+> [!TIP] Portal Kelas Resmi
+>
+> - **Google Classroom**: [Buka Tugas &amp; Aliran Kelas MK 6](https://classroom.google.com/u/1/c/ODc3MjY4NTkxMDYz)
+> - **Repositori Drive Kelas**: [Jelajahi Folder Drive MK 6](https://drive.google.com/drive/folders/1IYjiapwQTZsQ_4Syw6u5QQj_ACFZNwW_r_wVztPD92_W5o5AFkC1ca3HM7jMJ8tCX087J0Uc?authuser=1)
 
 ## 🗺️ Kurikulum 14 Minggu & Matriks Satelit
 
