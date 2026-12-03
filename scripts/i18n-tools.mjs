@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+import matter from "gray-matter"
 
 export function computeContentHash(content) {
   const normalized = content.replace(/\r\n/g, "\n")
@@ -46,9 +47,32 @@ export function findMarkdownRelativePaths(rootDir) {
   return results.sort()
 }
 
-export function checkI18nDirectory(repoRoot) {
+function buildEnTargetLookup(enFiles) {
+  const slugSet = new Set(["index"])
+  const basenameSet = new Set(["index"])
+  for (const rel of enFiles) {
+    const noExt = rel.replace(/\.md$/, "")
+    slugSet.add(noExt)
+    if (noExt.endsWith("/index")) {
+      slugSet.add(noExt.slice(0, -"/index".length))
+    }
+    basenameSet.add(path.posix.basename(noExt))
+  }
+  return { slugSet, basenameSet }
+}
+
+function stripNonMermaidCode(rawContent) {
+  return rawContent
+    .replace(/^```(?!mermaid\b)[^\n]*\r?\n[\s\S]*?^```/gm, "")
+    .replace(/`[^`\n]+`/g, "")
+}
+
+export function checkI18nDirectory(repoRoot, options = {}) {
+  const { strictStale = false } = options
   const enDir = path.join(repoRoot, "content")
   const idDir = path.join(repoRoot, "content-id")
+  const enFiles = findMarkdownRelativePaths(enDir)
+  const { slugSet, basenameSet } = buildEnTargetLookup(enFiles)
   const idFiles = findMarkdownRelativePaths(idDir)
   const errors = []
   const staleFiles = []
@@ -61,6 +85,10 @@ export function checkI18nDirectory(repoRoot) {
     const title = extractFrontmatterField(idRaw, "title")
     if (!title) {
       errors.push(`Missing frontmatter title in content-id/${relPath}.`)
+    }
+
+    if (/<!--\s*TODO:|\[TODO\]|\[TBD\]/i.test(idRaw)) {
+      errors.push(`Leftover TODO/TBD scaffold marker in content-id/${relPath}.`)
     }
 
     if (!existsSync(enPath)) {
@@ -79,6 +107,78 @@ export function checkI18nDirectory(repoRoot) {
         expectedHash,
         actualHash,
       })
+      if (strictStale) {
+        errors.push(
+          `stale source_hash in content-id/${relPath} (has ${actualHash ?? "none"}, en is ${expectedHash}).`,
+        )
+      }
+    }
+
+    // Frontmatter parity (non-prose keys must match EN)
+    try {
+      const enFm = matter(enRaw).data ?? {}
+      const idFm = matter(idRaw).data ?? {}
+      for (const field of ["type", "category", "course_code", "week"]) {
+        if ((enFm[field] ?? null) !== (idFm[field] ?? null)) {
+          errors.push(
+            `Mismatched frontmatter "${field}" in content-id/${relPath} (expected ${JSON.stringify(enFm[field] ?? null)}, got ${JSON.stringify(idFm[field] ?? null)}).`,
+          )
+        }
+      }
+      const enTags = Array.isArray(enFm.tags) ? enFm.tags.map(String).sort() : []
+      const idTags = Array.isArray(idFm.tags) ? idFm.tags.map(String).sort() : []
+      if (JSON.stringify(enTags) !== JSON.stringify(idTags)) {
+        errors.push(`Mismatched frontmatter "tags" in content-id/${relPath}.`)
+      }
+    } catch (err) {
+      errors.push(`Invalid frontmatter YAML in content-id/${relPath}: ${err.message}`)
+    }
+
+    // Wikilink target integrity (prevents translated slugs)
+    const linkScanSource = stripNonMermaidCode(idRaw)
+    for (const match of linkScanSource.matchAll(/\[\[([^\]]+)\]\]/g)) {
+      const rawTarget = match[1].split(/\\?\|/)[0].trim()
+      const targetPath = rawTarget.split("#")[0].trim()
+      if (!targetPath) continue
+      const cleanRel = targetPath.replace(/^\/+/, "").replace(/^content\//, "")
+      const ext = path.posix.extname(cleanRel)
+      if (ext && ext !== ".md") {
+        if (!existsSync(path.join(enDir, cleanRel))) {
+          errors.push(`Broken asset wikilink "[[${rawTarget}]]" in content-id/${relPath}.`)
+        }
+        continue
+      }
+      const normSlug = cleanRel.replace(/\/+$/, "").replace(/\.md$/, "")
+      if (!slugSet.has(normSlug) && !basenameSet.has(normSlug)) {
+        errors.push(
+          `Broken/translated wikilink target "[[${rawTarget}]]" in content-id/${relPath} (no matching English slug).`,
+        )
+      }
+    }
+
+    // Mermaid, display-math, and truncation parity
+    const enMermaid = (enRaw.match(/^```mermaid\b/gm) || []).length
+    const idMermaid = (idRaw.match(/^```mermaid\b/gm) || []).length
+    if (enMermaid !== idMermaid) {
+      errors.push(
+        `Mismatched mermaid block count in content-id/${relPath} (en: ${enMermaid}, id: ${idMermaid}).`,
+      )
+    }
+
+    const enMath = (enRaw.match(/\$\$/g) || []).length
+    const idMath = (idRaw.match(/\$\$/g) || []).length
+    if (enMath !== idMath) {
+      errors.push(
+        `Mismatched display-math $$ delimiter count in content-id/${relPath} (en: ${enMath}, id: ${idMath}).`,
+      )
+    }
+
+    const enLines = enRaw.replace(/\r\n/g, "\n").split("\n").length
+    const idLines = idRaw.replace(/\r\n/g, "\n").split("\n").length
+    if (enLines >= 30 && idLines < Math.floor(enLines * 0.65)) {
+      errors.push(
+        `Possible truncated translation in content-id/${relPath}: ${idLines} lines vs ${enLines} in English source (<65%).`,
+      )
     }
   }
 
@@ -184,7 +284,8 @@ function runCli() {
   const repoRoot = process.cwd()
 
   if (command === "check") {
-    const report = checkI18nDirectory(repoRoot)
+    const strictStale = rest.includes("--strict-stale")
+    const report = checkI18nDirectory(repoRoot, { strictStale })
     if (report.errors.length > 0) {
       console.error(`❌ i18n check failed with ${report.errors.length} error(s):`)
       for (const err of report.errors) {
@@ -252,7 +353,26 @@ function runCli() {
     return
   }
 
-  console.error("Usage: node ./scripts/i18n-tools.mjs <check|status|scaffold>")
+  if (command === "hash") {
+    const target = rest.find((arg) => !arg.startsWith("--"))
+    if (!target) {
+      console.error("Usage: node ./scripts/i18n-tools.mjs hash <relative-path.md>")
+      process.exit(1)
+    }
+    const normalizedRel = target
+      .replace(/\\/g, "/")
+      .replace(/^\.\//, "")
+      .replace(/^content(?:-id)?\//, "")
+    const enPath = path.join(repoRoot, "content", normalizedRel)
+    if (!existsSync(enPath)) {
+      console.error(`English source does not exist: content/${normalizedRel}`)
+      process.exit(1)
+    }
+    console.log(computeContentHash(readFileSync(enPath, "utf8")))
+    return
+  }
+
+  console.error("Usage: node ./scripts/i18n-tools.mjs <check|status|scaffold|hash>")
   process.exit(1)
 }
 
