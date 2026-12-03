@@ -222,7 +222,7 @@ async function loadConcept(url: URL, pushHistory = true) {
 
     document.dispatchEvent(
       new CustomEvent("splitviewloaded", {
-        detail: { url: url.toString(), container: bodyEl },
+        detail: { url: effectiveUrl.toString(), container: bodyEl },
       }),
     )
 
@@ -237,8 +237,8 @@ async function loadConcept(url: URL, pushHistory = true) {
     updateHistoryButtons()
 
     // Scroll to anchor or top
-    if (url.hash) {
-      const targetAnchor = `#split-${decodeURIComponent(url.hash.slice(1))}`
+    if (effectiveUrl.hash) {
+      const targetAnchor = `#split-${decodeURIComponent(effectiveUrl.hash.slice(1))}`
       const targetEl = bodyEl.querySelector(targetAnchor) as HTMLElement | null
       if (targetEl) {
         bodyEl.scroll({ top: targetEl.offsetTop - 16, behavior: "instant" })

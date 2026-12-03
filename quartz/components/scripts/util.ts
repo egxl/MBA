@@ -1,3 +1,5 @@
+import { FullSlug, resolveRelative, simplifySlug } from "../../util/path"
+
 export function registerEscapeHandler(outsideContainer: HTMLElement | null, cb: () => void) {
   if (!outsideContainer) return
   function click(this: HTMLElement, e: HTMLElementEventMap["click"]) {
@@ -46,6 +48,19 @@ export function resolveCanonicalFetchUrl(requestedUrl: URL, responseUrl?: string
   } catch {
     return requestedUrl
   }
+}
+
+export function resolveClientHref(
+  currentSlug: FullSlug,
+  targetSlug: FullSlug,
+  locale?: string,
+): string {
+  if (currentSlug === "404") {
+    const root = locale?.toLowerCase().startsWith("id") ? "/id/" : "/"
+    const rel = simplifySlug(targetSlug).replace(/^\/+/, "")
+    return rel ? `${root}${rel}` : root
+  }
+  return resolveRelative(currentSlug, targetSlug)
 }
 
 export async function fetchCanonical(url: URL): Promise<Response> {

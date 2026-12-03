@@ -1,5 +1,6 @@
 import { FileTrieNode } from "../../util/fileTrie"
-import { FullSlug, getFullSlug, resolveRelative, simplifySlug } from "../../util/path"
+import { FullSlug, getFullSlug, simplifySlug } from "../../util/path"
+import { resolveClientHref } from "./util"
 import { ContentDetails } from "../../plugins/emitters/contentIndex"
 
 type MaybeHTMLElement = HTMLElement | undefined
@@ -272,7 +273,7 @@ function createFileNode(currentSlug: FullSlug, node: FileTrieNode): HTMLLIElemen
     a = document.createElement("a")
     li.appendChild(a)
   }
-  a.href = resolveRelative(currentSlug, node.slug)
+  a.href = resolveClientHref(currentSlug, node.slug, document.body?.dataset?.locale)
   a.dataset.for = node.slug
   a.textContent = node.displayName
 
@@ -353,7 +354,7 @@ function createFolderNode(
     // Replace button with link for link behavior
     const button = titleContainer.querySelector(".folder-button") as HTMLElement | null
     const a = document.createElement("a")
-    a.href = resolveRelative(currentSlug, folderPath)
+    a.href = resolveClientHref(currentSlug, folderPath, document.body?.dataset?.locale)
     a.dataset.for = folderPath
     a.className = "folder-title"
     if (isCurrentFolder) {

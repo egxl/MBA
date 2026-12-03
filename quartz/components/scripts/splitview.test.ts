@@ -402,6 +402,10 @@ describe("Split View Helpers", () => {
         formatAsWikilink(new URL("https://example.com/id/entities/danantara"), "Danantara"),
         "[[entities/danantara|Danantara]]",
       )
+      assert.strictEqual(
+        formatAsWikilink(new URL("https://example.com/id/"), "Home"),
+        "[[index|Home]]",
+      )
     })
   })
 

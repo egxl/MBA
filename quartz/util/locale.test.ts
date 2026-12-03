@@ -7,6 +7,7 @@ import {
   getLocaleBaseUrl,
   getLocaleCode,
   getLocaleRootPath,
+  resolve404LocaleHref,
 } from "./locale"
 
 describe("locale utilities", () => {
@@ -82,5 +83,24 @@ describe("locale utilities", () => {
     assert.strictEqual(getLocaleRootPath("portal.example.com", "en-US"), "/")
     assert.strictEqual(getLocaleRootPath("portal.example.com", "id-ID"), "/id/")
     assert.strictEqual(getLocaleRootPath("portal.example.com/sub", "id-ID"), "/sub/id/")
+  })
+
+  test("resolve404LocaleHref avoids double trailing slashes on 404 navigation", () => {
+    assert.strictEqual(
+      resolve404LocaleHref("portal.example.com", "id-ID", "courses/index" as FullSlug),
+      "/id/courses/",
+    )
+    assert.strictEqual(
+      resolve404LocaleHref("portal.example.com", "en-US", "courses/index" as FullSlug),
+      "/courses/",
+    )
+    assert.strictEqual(
+      resolve404LocaleHref("portal.example.com", "id-ID", "index" as FullSlug),
+      "/id/",
+    )
+    assert.strictEqual(
+      resolve404LocaleHref("portal.example.com/sub", "id-ID", "rabuan/index" as FullSlug),
+      "/sub/id/rabuan/",
+    )
   })
 })

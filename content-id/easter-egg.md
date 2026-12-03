@@ -131,9 +131,9 @@ Anggota angkatan dianjurkan menggunakan kedua tanda identitas ini pada keluaran 
 
 ### Unduh Aset Produksi
 
-- **Lambang Korps Soedirman Resmi (PNG Transparan Resolusi Tinggi)**: [`/static/crest-soedirman.png`](file:///static/crest-soedirman.png)
-- **Wordmark Digital — Latar Terang (Vektor Gelap)**: [`/static/logo.png`](file:///static/logo.png)
-- **Wordmark Digital — Latar Gelap (Vektor Putih)**: [`/static/logo-dark.png`](file:///static/logo-dark.png)
+- **Lambang Korps Soedirman Resmi (PNG Transparan Resolusi Tinggi)**: [`/static/crest-soedirman.png`](/static/crest-soedirman.png)
+- **Wordmark Digital — Latar Terang (Vektor Gelap)**: [`/static/logo.png`](/static/logo.png)
+- **Wordmark Digital — Latar Gelap (Vektor Putih)**: [`/static/logo-dark.png`](/static/logo-dark.png)
 
 ---
 

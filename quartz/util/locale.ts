@@ -46,6 +46,19 @@ export function getLocaleRootPath(baseUrl: string | undefined, locale?: string):
 }
 
 /**
+ * Resolves a navigation target href from the active locale root for 404 pages, avoiding double slashes.
+ */
+export function resolve404LocaleHref(
+  baseUrl: string | undefined,
+  locale: string | undefined,
+  targetSlug: FullSlug,
+): string {
+  const root = getLocaleRootPath(baseUrl, locale)
+  const rel = simplifySlug(targetSlug).replace(/^\/+/, "")
+  return rel ? `${root}${rel}` : root
+}
+
+/**
  * Constructs an absolute URL for `<link rel="alternate" hrefLang="...">`.
  */
 export function buildAlternateAbsoluteUrl(
@@ -55,8 +68,7 @@ export function buildAlternateAbsoluteUrl(
 ): string | null {
   if (!baseUrl || slug === "404") return null
   const cleanHost = baseUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "")
-  const safeSlug = (slug === "404" ? "index" : slug) as FullSlug
-  const simplified = simplifySlug(safeSlug)
+  const simplified = simplifySlug(slug)
   const relPath = simplified === "/" ? "" : simplified.replace(/^\/+/, "")
 
   if (targetLocale === "id") {

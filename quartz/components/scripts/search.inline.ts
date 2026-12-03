@@ -1,7 +1,7 @@
 import FlexSearch, { DefaultDocumentSearchResults } from "flexsearch"
 import { ContentDetails } from "../../plugins/emitters/contentIndex"
-import { registerEscapeHandler, removeAllChildren } from "./util"
-import { FullSlug, normalizeRelativeURLs, resolveRelative } from "../../util/path"
+import { registerEscapeHandler, removeAllChildren, resolveClientHref } from "./util"
+import { FullSlug, normalizeRelativeURLs } from "../../util/path"
 
 interface Item {
   id: number
@@ -341,7 +341,8 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
   }
 
   function resolveUrl(slug: FullSlug): URL {
-    return new URL(resolveRelative(currentSlug, slug), location.toString())
+    const href = resolveClientHref(currentSlug, slug, document.body?.dataset?.locale)
+    return new URL(href, location.toString())
   }
 
   const resultToHTML = ({ slug, title, content, tags }: Item) => {
@@ -384,10 +385,14 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
     if (finalResults.length === 0) {
       const noResultsTitle = searchLayout.dataset.noResultsTitle || "No results."
       const noResultsHint = searchLayout.dataset.noResultsHint || "Try another search term?"
-      results.innerHTML = `<a class="result-card no-match">
-          <h3>${noResultsTitle}</h3>
-          <p>${noResultsHint}</p>
-      </a>`
+      const emptyCard = document.createElement("a")
+      emptyCard.className = "result-card no-match"
+      const titleEl = document.createElement("h3")
+      titleEl.textContent = noResultsTitle
+      const hintEl = document.createElement("p")
+      hintEl.textContent = noResultsHint
+      emptyCard.append(titleEl, hintEl)
+      results.appendChild(emptyCard)
     } else {
       results.append(...finalResults.map(resultToHTML))
     }

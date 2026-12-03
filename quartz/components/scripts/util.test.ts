@@ -1,6 +1,7 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
-import { resolveCanonicalFetchUrl } from "./util"
+import { FullSlug } from "../../util/path"
+import { resolveCanonicalFetchUrl, resolveClientHref } from "./util"
 
 describe("resolveCanonicalFetchUrl", () => {
   test("preserves server trailing-slash redirect on /id/ folder index routes", () => {
@@ -30,6 +31,31 @@ describe("resolveCanonicalFetchUrl", () => {
     assert.strictEqual(
       resolveCanonicalFetchUrl(req, "https://other.example/x").toString(),
       req.toString(),
+    )
+  })
+})
+
+describe("resolveClientHref", () => {
+  test("resolves from locale root on 404 pages instead of relative ./ paths", () => {
+    assert.strictEqual(
+      resolveClientHref("404" as FullSlug, "courses/index" as FullSlug, "id"),
+      "/id/courses/",
+    )
+    assert.strictEqual(
+      resolveClientHref("404" as FullSlug, "concepts/tvm" as FullSlug, "id"),
+      "/id/concepts/tvm",
+    )
+    assert.strictEqual(resolveClientHref("404" as FullSlug, "index" as FullSlug, "id"), "/id/")
+    assert.strictEqual(
+      resolveClientHref("404" as FullSlug, "courses/index" as FullSlug, "en"),
+      "/courses/",
+    )
+  })
+
+  test("preserves relative resolution on regular pages", () => {
+    assert.strictEqual(
+      resolveClientHref("courses/mk1/index" as FullSlug, "concepts/tvm" as FullSlug, "id"),
+      "../../concepts/tvm",
     )
   })
 })
