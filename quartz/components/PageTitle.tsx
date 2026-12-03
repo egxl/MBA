@@ -1,21 +1,26 @@
-import { pathToRoot, joinSegments } from "../util/path"
+import { FullSlug, pathToRoot, joinSegments } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
 import { i18n } from "../i18n"
+import { portalI18n } from "../i18n/portal"
+import { getLocaleCode } from "../util/locale"
 
 const PageTitle: QuartzComponent = ({ fileData, cfg, displayClass }: QuartzComponentProps) => {
   const title = cfg?.pageTitle ?? i18n(cfg.locale).propertyDefaults.title
-  const baseDir = pathToRoot(fileData.slug!)
-  const logoPath = joinSegments(baseDir, "static/logo.png")
+  const p = portalI18n(cfg.locale)
+  let baseDir: string
+  if (fileData.slug === "404") {
+    const pathname = new URL(`https://${cfg.baseUrl ?? "example.com"}`).pathname
+    const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`
+    baseDir = getLocaleCode(cfg.locale) === "id" ? `${normalizedPath}id/` : normalizedPath
+  } else {
+    baseDir = pathToRoot(fileData.slug!)
+  }
+  const logoPath = joinSegments(baseDir as FullSlug, "static/logo.png")
 
   return (
     <h2 class={classNames(displayClass, "page-title")}>
-      <a
-        href={baseDir}
-        aria-label="Return to Academic Portal Home"
-        title="P3MD: MiniMBA+ Hub"
-        class="site-logo-link"
-      >
+      <a href={baseDir} aria-label={p.nav.homeAria} title={title} class="site-logo-link">
         <img class="site-logo" src={logoPath} alt={title} width="1024" height="240" />
       </a>
     </h2>

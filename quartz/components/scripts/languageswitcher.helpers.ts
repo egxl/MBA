@@ -47,3 +47,24 @@ export function applyLanguagePreference(
     // Ignore storage access errors in private/restricted browser contexts
   }
 }
+
+/**
+ * Maps an arbitrary browser pathname across / and /id/ when switching locales on 404 pages.
+ */
+export function resolve404PairedPathname(pathname: string, targetLang: "en" | "id"): string {
+  const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`
+  if (targetLang === "en") {
+    if (normalized === "/id" || normalized === "/id/") {
+      return "/"
+    }
+    if (normalized.startsWith("/id/")) {
+      return normalized.slice(3)
+    }
+    return normalized
+  }
+
+  if (normalized === "/id" || normalized.startsWith("/id/")) {
+    return normalized
+  }
+  return normalized === "/" ? "/id/" : `/id${normalized}`
+}

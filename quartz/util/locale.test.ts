@@ -1,12 +1,7 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
 import { FullSlug } from "./path"
-import {
-  buildAlternateAbsoluteUrl,
-  buildPairedLocaleHref,
-  getLocaleCode,
-  shouldRedirectRootToId,
-} from "./locale"
+import { buildAlternateAbsoluteUrl, buildPairedLocaleHref, getLocaleCode } from "./locale"
 
 describe("locale utilities", () => {
   test("getLocaleCode normalizes Quartz locale strings", () => {
@@ -65,14 +60,5 @@ describe("locale utilities", () => {
       "https://portal.example.com/courses/mk1/case-a",
     )
     assert.strictEqual(buildAlternateAbsoluteUrl(undefined, "index" as FullSlug, "en"), null)
-  })
-
-  test("shouldRedirectRootToId only redirects EN root when id is saved", () => {
-    assert.strictEqual(shouldRedirectRootToId("index", "en", "id"), true)
-    assert.strictEqual(shouldRedirectRootToId("index", "en", "en"), false)
-    assert.strictEqual(shouldRedirectRootToId("index", "en", null), false)
-    assert.strictEqual(shouldRedirectRootToId("index", "id", "id"), false)
-    assert.strictEqual(shouldRedirectRootToId("courses/index", "en", "id"), false)
-    assert.strictEqual(shouldRedirectRootToId("404", "en", "id"), false)
   })
 })

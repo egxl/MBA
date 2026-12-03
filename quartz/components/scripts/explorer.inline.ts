@@ -221,9 +221,10 @@ async function getContentIndexData(): Promise<ContentIndex | null> {
     // ignore
   }
 
-  // 3. Try fetching from absolute root
+  // 3. Try fetching from absolute root (locale-aware)
   try {
-    const res = await fetch("/static/contentIndex.json")
+    const localePrefix = document.body?.dataset?.locale === "id" ? "/id" : ""
+    const res = await fetch(`${localePrefix}/static/contentIndex.json`)
     if (res.ok) {
       const data = (await res.json()) as ContentIndex
       if (data && typeof data === "object" && Object.keys(data).length > 0) {

@@ -25,6 +25,7 @@ const SplitView: QuartzComponent = ({ cfg }: QuartzComponentProps) => {
         data-error-title={p.splitView.loadErrorTitle}
         data-error-body={p.splitView.loadErrorBody}
         data-open-direct={p.splitView.openPageDirectly}
+        data-copy-aria={p.splitView.copySourceAria}
         data-badges={JSON.stringify(p.splitView.badges)}
       >
         <div class="split-pane-header">

@@ -382,9 +382,11 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
   async function displayResults(finalResults: Item[]) {
     removeAllChildren(results)
     if (finalResults.length === 0) {
+      const noResultsTitle = searchLayout.dataset.noResultsTitle || "No results."
+      const noResultsHint = searchLayout.dataset.noResultsHint || "Try another search term?"
       results.innerHTML = `<a class="result-card no-match">
-          <h3>No results.</h3>
-          <p>Try another search term?</p>
+          <h3>${noResultsTitle}</h3>
+          <p>${noResultsHint}</p>
       </a>`
     } else {
       results.append(...finalResults.map(resultToHTML))

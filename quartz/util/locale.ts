@@ -30,16 +30,6 @@ export function buildPairedLocaleHref(slug: FullSlug, currentLocale: LocaleCode)
 }
 
 /**
- * Normalizes a paired relative href for browser root-level paths cleanly (handles "." prefix).
- */
-export function normalizePairedHrefForBrowser(href: string): string {
-  if (href.startsWith("./") || href.startsWith("../")) {
-    return href
-  }
-  return `./${href}`
-}
-
-/**
  * Constructs an absolute URL for `<link rel="alternate" hrefLang="...">`.
  */
 export function buildAlternateAbsoluteUrl(
@@ -58,16 +48,4 @@ export function buildAlternateAbsoluteUrl(
   }
 
   return relPath ? `https://${cleanHost}/${relPath}` : `https://${cleanHost}/`
-}
-
-/**
- * Redirects to /id/ only when landing on the English root page and the user previously
- * selected Indonesian ("id") explicitly. Shared deep links always honor their URL.
- */
-export function shouldRedirectRootToId(
-  slug: string | undefined,
-  currentLocale: LocaleCode,
-  savedLang: string | null,
-): boolean {
-  return slug === "index" && currentLocale === "en" && savedLang === "id"
 }

@@ -78,7 +78,12 @@ export interface PortalTranslation {
     loadErrorTitle: string
     loadErrorBody: string
     openPageDirectly: string
+    copySourceAria: string
     badges: Record<string, string>
+  }
+  search: {
+    noResultsTitle: string
+    noResultsHint: string
   }
   languageSwitcher: {
     activeCode: "EN" | "ID"
@@ -172,6 +177,7 @@ const enPortal: PortalTranslation = {
     loadErrorTitle: "Error",
     loadErrorBody: "Could not load article.",
     openPageDirectly: "Open page directly",
+    copySourceAria: "Copy source",
     badges: {
       Concept: "Concept",
       Entity: "Entity",
@@ -184,6 +190,10 @@ const enPortal: PortalTranslation = {
       Program: "Program",
       Note: "Note",
     },
+  },
+  search: {
+    noResultsTitle: "No results.",
+    noResultsHint: "Try another search term?",
   },
   languageSwitcher: {
     activeCode: "EN",
@@ -277,6 +287,7 @@ const idPortal: PortalTranslation = {
     loadErrorTitle: "Gagal memuat",
     loadErrorBody: "Tidak dapat memuat artikel.",
     openPageDirectly: "Buka halaman langsung",
+    copySourceAria: "Salin kode",
     badges: {
       Concept: "Konsep",
       Entity: "Entitas",
@@ -289,6 +300,10 @@ const idPortal: PortalTranslation = {
       Program: "Program",
       Note: "Catatan",
     },
+  },
+  search: {
+    noResultsTitle: "Tidak ada hasil.",
+    noResultsHint: "Coba kata kunci lain?",
   },
   languageSwitcher: {
     activeCode: "ID",
