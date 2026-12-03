@@ -30,6 +30,22 @@ export function buildPairedLocaleHref(slug: FullSlug, currentLocale: LocaleCode)
 }
 
 /**
+ * Returns `baseUrl` (protocol-free, no trailing slash) with `/id` appended when active locale is Indonesian.
+ */
+export function getLocaleBaseUrl(baseUrl: string | undefined, locale?: string): string {
+  const cleanHost = (baseUrl ?? "example.com").replace(/^https?:\/\//i, "").replace(/\/+$/, "")
+  return getLocaleCode(locale) === "id" ? `${cleanHost}/id` : cleanHost
+}
+
+/**
+ * Returns the root pathname (always ending in `/`) for the active locale.
+ */
+export function getLocaleRootPath(baseUrl: string | undefined, locale?: string): string {
+  const pathname = new URL(`https://${getLocaleBaseUrl(baseUrl, locale)}`).pathname
+  return pathname.endsWith("/") ? pathname : `${pathname}/`
+}
+
+/**
  * Constructs an absolute URL for `<link rel="alternate" hrefLang="...">`.
  */
 export function buildAlternateAbsoluteUrl(
@@ -37,7 +53,7 @@ export function buildAlternateAbsoluteUrl(
   slug: FullSlug,
   targetLocale: LocaleCode,
 ): string | null {
-  if (!baseUrl) return null
+  if (!baseUrl || slug === "404") return null
   const cleanHost = baseUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "")
   const safeSlug = (slug === "404" ? "index" : slug) as FullSlug
   const simplified = simplifySlug(safeSlug)

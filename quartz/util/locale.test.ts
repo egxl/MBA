@@ -1,7 +1,13 @@
 import test, { describe } from "node:test"
 import assert from "node:assert"
 import { FullSlug } from "./path"
-import { buildAlternateAbsoluteUrl, buildPairedLocaleHref, getLocaleCode } from "./locale"
+import {
+  buildAlternateAbsoluteUrl,
+  buildPairedLocaleHref,
+  getLocaleBaseUrl,
+  getLocaleCode,
+  getLocaleRootPath,
+} from "./locale"
 
 describe("locale utilities", () => {
   test("getLocaleCode normalizes Quartz locale strings", () => {
@@ -60,5 +66,21 @@ describe("locale utilities", () => {
       "https://portal.example.com/courses/mk1/case-a",
     )
     assert.strictEqual(buildAlternateAbsoluteUrl(undefined, "index" as FullSlug, "en"), null)
+    assert.strictEqual(
+      buildAlternateAbsoluteUrl("portal.example.com", "404" as FullSlug, "en"),
+      null,
+    )
+  })
+
+  test("getLocaleBaseUrl and getLocaleRootPath append /id for Indonesian locale", () => {
+    assert.strictEqual(getLocaleBaseUrl("portal.example.com", "en-US"), "portal.example.com")
+    assert.strictEqual(getLocaleBaseUrl("portal.example.com", "id-ID"), "portal.example.com/id")
+    assert.strictEqual(
+      getLocaleBaseUrl("https://portal.example.com/sub/", "id-ID"),
+      "portal.example.com/sub/id",
+    )
+    assert.strictEqual(getLocaleRootPath("portal.example.com", "en-US"), "/")
+    assert.strictEqual(getLocaleRootPath("portal.example.com", "id-ID"), "/id/")
+    assert.strictEqual(getLocaleRootPath("portal.example.com/sub", "id-ID"), "/sub/id/")
   })
 })

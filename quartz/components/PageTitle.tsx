@@ -3,19 +3,15 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 import { classNames } from "../util/lang"
 import { i18n } from "../i18n"
 import { portalI18n } from "../i18n/portal"
-import { getLocaleCode } from "../util/locale"
+import { getLocaleRootPath } from "../util/locale"
 
 const PageTitle: QuartzComponent = ({ fileData, cfg, displayClass }: QuartzComponentProps) => {
   const title = cfg?.pageTitle ?? i18n(cfg.locale).propertyDefaults.title
   const p = portalI18n(cfg.locale)
-  let baseDir: string
-  if (fileData.slug === "404") {
-    const pathname = new URL(`https://${cfg.baseUrl ?? "example.com"}`).pathname
-    const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`
-    baseDir = getLocaleCode(cfg.locale) === "id" ? `${normalizedPath}id/` : normalizedPath
-  } else {
-    baseDir = pathToRoot(fileData.slug!)
-  }
+  const baseDir =
+    fileData.slug === "404"
+      ? getLocaleRootPath(cfg.baseUrl, cfg.locale)
+      : pathToRoot(fileData.slug!)
   const logoPath = joinSegments(baseDir as FullSlug, "static/logo.png")
 
   return (

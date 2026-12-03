@@ -2,10 +2,14 @@ import { pathToRoot } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
 import { portalI18n } from "../i18n/portal"
+import { getLocaleRootPath } from "../util/locale"
 
 const HomeButton: QuartzComponent = ({ fileData, displayClass, cfg }: QuartzComponentProps) => {
   const p = portalI18n(cfg.locale)
-  const baseDir = pathToRoot(fileData.slug!)
+  const baseDir =
+    fileData.slug === "404"
+      ? getLocaleRootPath(cfg.baseUrl, cfg.locale)
+      : pathToRoot(fileData.slug!)
   const isHome = fileData.slug === "index"
   return (
     <a
