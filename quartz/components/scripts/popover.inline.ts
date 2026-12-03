@@ -1,6 +1,6 @@
 import { computePosition, flip, inline, shift } from "@floating-ui/dom"
 import { normalizeRelativeURLs } from "../../util/path"
-import { fetchCanonical } from "./util"
+import { fetchCanonical, resolveCanonicalFetchUrl } from "./util"
 
 const p = new DOMParser()
 let activeAnchor: HTMLAnchorElement | null = null
@@ -62,6 +62,7 @@ async function mouseEnterHandler(
   })
 
   if (!response) return
+  const effectiveUrl = resolveCanonicalFetchUrl(targetUrl, response.url)
   const [contentType] = response.headers.get("Content-Type")!.split(";")
   const [contentTypeCategory, typeInfo] = contentType.split("/")
 
@@ -76,8 +77,8 @@ async function mouseEnterHandler(
   switch (contentTypeCategory) {
     case "image":
       const img = document.createElement("img")
-      img.src = targetUrl.toString()
-      img.alt = targetUrl.pathname
+      img.src = effectiveUrl.toString()
+      img.alt = effectiveUrl.pathname
 
       popoverInner.appendChild(img)
       break
@@ -85,7 +86,7 @@ async function mouseEnterHandler(
       switch (typeInfo) {
         case "pdf":
           const pdf = document.createElement("iframe")
-          pdf.src = targetUrl.toString()
+          pdf.src = effectiveUrl.toString()
           popoverInner.appendChild(pdf)
           break
         default:
@@ -95,7 +96,7 @@ async function mouseEnterHandler(
     default:
       const contents = await response.text()
       const html = p.parseFromString(contents, "text/html")
-      normalizeRelativeURLs(html, targetUrl)
+      normalizeRelativeURLs(html, effectiveUrl)
       // prepend all IDs inside popovers to prevent duplicates
       html.querySelectorAll("[id]").forEach((el) => {
         const targetID = `popover-internal-${el.id}`
@@ -113,8 +114,11 @@ async function mouseEnterHandler(
         const text = el.textContent ?? ""
         if (
           text.includes("Curriculum") ||
+          text.includes("Kurikulum") ||
           text.includes("Syllabus Reference") ||
-          text.includes("Academic Governance")
+          text.includes("Referensi Silabus") ||
+          text.includes("Academic Governance") ||
+          text.includes("Tata Kelola Akademik")
         ) {
           el.remove()
         }

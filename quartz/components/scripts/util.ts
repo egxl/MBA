@@ -32,6 +32,22 @@ export function removeAllChildren(node: HTMLElement) {
 // way less robust - we only care about our own generated redirects after all.
 const canonicalRegex = /<link rel="canonical" href="([^"]*)">/
 
+export function resolveCanonicalFetchUrl(requestedUrl: URL, responseUrl?: string): URL {
+  if (!responseUrl) return requestedUrl
+  try {
+    const resolved = new URL(responseUrl, requestedUrl)
+    if (resolved.origin !== requestedUrl.origin) {
+      return requestedUrl
+    }
+    if (!resolved.hash && requestedUrl.hash) {
+      resolved.hash = requestedUrl.hash
+    }
+    return resolved
+  } catch {
+    return requestedUrl
+  }
+}
+
 export async function fetchCanonical(url: URL): Promise<Response> {
   const res = await fetch(`${url}`)
   if (!res.headers.get("content-type")?.startsWith("text/html")) {

@@ -1,6 +1,6 @@
 import micromorph from "micromorph"
 import { FullSlug, RelativeURL, getFullSlug, normalizeRelativeURLs } from "../../util/path"
-import { fetchCanonical } from "./util"
+import { fetchCanonical, resolveCanonicalFetchUrl } from "./util"
 
 // adapted from `micromorph`
 // https://github.com/natemoo-re/micromorph
@@ -78,6 +78,7 @@ async function _navigate(url: URL, isBack: boolean = false) {
   p = p || new DOMParser()
   const contents = await fetchCanonical(url)
     .then((res) => {
+      url = resolveCanonicalFetchUrl(url, res.url)
       const contentType = res.headers.get("content-type")
       if (contentType?.startsWith("text/html")) {
         return res.text()
@@ -121,6 +122,9 @@ async function _navigate(url: URL, isBack: boolean = false) {
   const performDOMUpdate = async () => {
     // morph body
     await micromorph(document.body, html.body)
+    if (html.documentElement.lang) {
+      document.documentElement.lang = html.documentElement.lang
+    }
 
     // scroll into place and add history
     if (!isBack) {

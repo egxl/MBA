@@ -1,5 +1,5 @@
 import { normalizeRelativeURLs } from "../../util/path"
-import { fetchCanonical } from "./util"
+import { fetchCanonical, resolveCanonicalFetchUrl } from "./util"
 import {
   clampSplitRatio,
   determineLinkInterception,
@@ -148,9 +148,10 @@ async function loadConcept(url: URL, pushHistory = true) {
     if (!res || !res.ok) {
       throw new Error(`Failed to load ${url.pathname}`)
     }
+    const effectiveUrl = resolveCanonicalFetchUrl(url, res.url)
     const htmlText = await res.text()
     const doc = getParser().parseFromString(htmlText, "text/html")
-    normalizeRelativeURLs(doc, url)
+    normalizeRelativeURLs(doc, effectiveUrl)
 
     // Extract title
     const articleTitle =
@@ -226,7 +227,7 @@ async function loadConcept(url: URL, pushHistory = true) {
 
     if (pushHistory) {
       historyManager.push({
-        url: url.toString(),
+        url: effectiveUrl.toString(),
         title: articleTitle,
         scrollTop: 0,
       })
