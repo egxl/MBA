@@ -23,12 +23,7 @@ const TranslationNotice: QuartzComponent = ({
         <span class="translation-notice-badge">{p.translationNotice.badge}</span>
         <span class="translation-notice-text">{p.translationNotice.message}</span>
       </div>
-      <a
-        href={englishHref}
-        class="translation-notice-switch"
-        data-router-ignore="true"
-        data-target-lang="en"
-      >
+      <a href={englishHref} class="translation-notice-switch" data-router-ignore="true">
         {p.translationNotice.switchCta}
       </a>
     </aside>

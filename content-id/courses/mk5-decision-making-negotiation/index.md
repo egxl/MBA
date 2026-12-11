@@ -3,7 +3,7 @@ title: "MK 5: Problem Solving, Decision Making and Negotiation"
 course: "Problem Solving, Decision Making and Negotiation"
 course_code: "MK5"
 type: "course-overview"
-source_hash: "15083cd69a90"
+source_hash: "35b3ba0ef8d3"
 tags:
   - MK5
   - decision-making
@@ -38,6 +38,11 @@ tags:
     </div>
   </div>
 </div>
+
+> [!TIP] Portal Kelas Resmi
+>
+> - **Google Classroom**: [Buka Tugas &amp; Aliran Kelas MK 5](https://classroom.google.com/u/1/c/ODc3MjY4MDk5OTQ1)
+> - **Repositori Drive Kelas**: [Jelajahi Folder Drive MK 5](https://drive.google.com/drive/folders/1k4Ji5vtx6iVlqKP1PWWDXMDdsFkquLwKSPnaC03dgTF90xb-m1WaTT0i49aklpTQjIm1W2pC?authuser=1)
 
 ## 🗺️ Kurikulum 14 Minggu & Matriks Satelit
 

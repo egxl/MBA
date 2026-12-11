@@ -1,3 +1,5 @@
+import { FullSlug, resolveRelative, simplifySlug } from "../../util/path"
+
 export function registerEscapeHandler(outsideContainer: HTMLElement | null, cb: () => void) {
   if (!outsideContainer) return
   function click(this: HTMLElement, e: HTMLElementEventMap["click"]) {
@@ -31,6 +33,35 @@ export function removeAllChildren(node: HTMLElement) {
 // with a DOMParser effectively twice (here and later in the SPA code), even if
 // way less robust - we only care about our own generated redirects after all.
 const canonicalRegex = /<link rel="canonical" href="([^"]*)">/
+
+export function resolveCanonicalFetchUrl(requestedUrl: URL, responseUrl?: string): URL {
+  if (!responseUrl) return requestedUrl
+  try {
+    const resolved = new URL(responseUrl, requestedUrl)
+    if (resolved.origin !== requestedUrl.origin) {
+      return requestedUrl
+    }
+    if (!resolved.hash && requestedUrl.hash) {
+      resolved.hash = requestedUrl.hash
+    }
+    return resolved
+  } catch {
+    return requestedUrl
+  }
+}
+
+export function resolveClientHref(
+  currentSlug: FullSlug,
+  targetSlug: FullSlug,
+  locale?: string,
+): string {
+  if (currentSlug === "404") {
+    const root = locale?.toLowerCase().startsWith("id") ? "/id/" : "/"
+    const rel = simplifySlug(targetSlug).replace(/^\/+/, "")
+    return rel ? `${root}${rel}` : root
+  }
+  return resolveRelative(currentSlug, targetSlug)
+}
 
 export async function fetchCanonical(url: URL): Promise<Response> {
   const res = await fetch(`${url}`)

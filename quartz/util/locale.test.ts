@@ -4,8 +4,10 @@ import { FullSlug } from "./path"
 import {
   buildAlternateAbsoluteUrl,
   buildPairedLocaleHref,
+  getLocaleBaseUrl,
   getLocaleCode,
-  shouldRedirectRootToId,
+  getLocaleRootPath,
+  resolve404LocaleHref,
 } from "./locale"
 
 describe("locale utilities", () => {
@@ -65,14 +67,40 @@ describe("locale utilities", () => {
       "https://portal.example.com/courses/mk1/case-a",
     )
     assert.strictEqual(buildAlternateAbsoluteUrl(undefined, "index" as FullSlug, "en"), null)
+    assert.strictEqual(
+      buildAlternateAbsoluteUrl("portal.example.com", "404" as FullSlug, "en"),
+      null,
+    )
   })
 
-  test("shouldRedirectRootToId only redirects EN root when id is saved", () => {
-    assert.strictEqual(shouldRedirectRootToId("index", "en", "id"), true)
-    assert.strictEqual(shouldRedirectRootToId("index", "en", "en"), false)
-    assert.strictEqual(shouldRedirectRootToId("index", "en", null), false)
-    assert.strictEqual(shouldRedirectRootToId("index", "id", "id"), false)
-    assert.strictEqual(shouldRedirectRootToId("courses/index", "en", "id"), false)
-    assert.strictEqual(shouldRedirectRootToId("404", "en", "id"), false)
+  test("getLocaleBaseUrl and getLocaleRootPath append /id for Indonesian locale", () => {
+    assert.strictEqual(getLocaleBaseUrl("portal.example.com", "en-US"), "portal.example.com")
+    assert.strictEqual(getLocaleBaseUrl("portal.example.com", "id-ID"), "portal.example.com/id")
+    assert.strictEqual(
+      getLocaleBaseUrl("https://portal.example.com/sub/", "id-ID"),
+      "portal.example.com/sub/id",
+    )
+    assert.strictEqual(getLocaleRootPath("portal.example.com", "en-US"), "/")
+    assert.strictEqual(getLocaleRootPath("portal.example.com", "id-ID"), "/id/")
+    assert.strictEqual(getLocaleRootPath("portal.example.com/sub", "id-ID"), "/sub/id/")
+  })
+
+  test("resolve404LocaleHref avoids double trailing slashes on 404 navigation", () => {
+    assert.strictEqual(
+      resolve404LocaleHref("portal.example.com", "id-ID", "courses/index" as FullSlug),
+      "/id/courses/",
+    )
+    assert.strictEqual(
+      resolve404LocaleHref("portal.example.com", "en-US", "courses/index" as FullSlug),
+      "/courses/",
+    )
+    assert.strictEqual(
+      resolve404LocaleHref("portal.example.com", "id-ID", "index" as FullSlug),
+      "/id/",
+    )
+    assert.strictEqual(
+      resolve404LocaleHref("portal.example.com/sub", "id-ID", "rabuan/index" as FullSlug),
+      "/sub/id/rabuan/",
+    )
   })
 })

@@ -129,3 +129,56 @@ test("scaffoldI18nFile creates content-id template with accurate source_hash", (
     rmSync(root, { recursive: true, force: true })
   }
 })
+
+test("checkI18nDirectory catches scaffold TODO markers, frontmatter drift, dead wikilinks, mermaid/math mismatch, truncation, and strictStale", () => {
+  const root = makeTempRepo()
+  try {
+    const enConcept = [
+      "---",
+      'title: "Time Value of Money"',
+      'type: "concept"',
+      "tags:",
+      "  - MK2",
+      "  - finance",
+      "---",
+      "",
+      "Intro paragraph.",
+      "```mermaid",
+      "flowchart LR",
+      '  A["PV"] --> B["FV"]',
+      "```",
+      "$$FV = PV(1+r)^n$$",
+      ...Array.from({ length: 24 }, (_, i) => `Line ${i + 1}`),
+      "",
+    ].join("\n")
+
+    writeRel(root, "content/concepts/time-value-of-money.md", enConcept)
+
+    writeRel(
+      root,
+      "content-id/concepts/time-value-of-money.md",
+      [
+        "---",
+        'title: "Nilai Waktu Uang"',
+        'type: "hub"',
+        `source_hash: "000000000000"`,
+        "tags:",
+        "  - MK2",
+        "---",
+        "<!-- TODO: Terjemahkan -->",
+        "Lihat [[concepts/nilai-waktu-uang|Salah]]",
+      ].join("\n"),
+    )
+
+    const report = checkI18nDirectory(root, { strictStale: true })
+    assert.ok(report.errors.some((e) => e.includes("TODO")))
+    assert.ok(report.errors.some((e) => e.includes("frontmatter")))
+    assert.ok(report.errors.some((e) => e.includes("nilai-waktu-uang")))
+    assert.ok(report.errors.some((e) => e.includes("mermaid")))
+    assert.ok(report.errors.some((e) => e.includes("$$") || e.includes("math")))
+    assert.ok(report.errors.some((e) => e.includes("truncated") || e.includes("lines")))
+    assert.ok(report.errors.some((e) => e.includes("stale")))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})

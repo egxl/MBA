@@ -3,7 +3,7 @@ title: "MK 4: Operations and Supply Chain Management"
 course: "Operations and Supply Chain Management"
 course_code: "MK4"
 type: "course-overview"
-source_hash: "c5dd94c6e158"
+source_hash: "266cc8907ec1"
 tags:
   - MK4
   - operations-management
@@ -36,6 +36,11 @@ tags:
     </div>
   </div>
 </div>
+
+> [!TIP] Portal Kelas Resmi
+>
+> - **Google Classroom**: [Buka Tugas &amp; Aliran Kelas MK 4](https://classroom.google.com/u/1/c/ODc3MjY3NTQzODgz)
+> - **Repositori Drive Kelas**: [Jelajahi Folder Drive MK 4](https://drive.google.com/drive/folders/1T4AKAlPanqKH40mK8sFRd6sSyVomO5cb2YqBET1gTQLvRk_zDBGjSpKwGJTaCye7IehXFWjQ?authuser=1)
 
 ## 🗺️ Kurikulum 14 Minggu & Matriks Satelit
 

@@ -1,7 +1,7 @@
 ---
 title: "Direktori Entitas: Teoretikus, Perusahaan & Profil Kasus"
 type: "hub"
-source_hash: "5821eae9327f"
+source_hash: "74411287ee5e"
 tags:
   - entities
   - directory
@@ -106,6 +106,9 @@ $$\mathbf{THEORISTS \quad \boldsymbol{\cdot} \quad ENTERPRISES \quad \boldsymbol
 - **[[entities/zenxin-organic|Zenxin Organic (Zenxin Agri-Organic Food)]]**: Produsen & Peritel Pangan Organik Asia Tenggara.
 - **[[entities/amir-arief|Amir Arief, SST., SH., M.Si., Ak., CA, CFE.]]**: Direktur Sosialisasi dan Kampanye Antikorupsi, Komisi Pemberantasan Korupsi (KPK).
 - **[[entities/aurik-gustomo|Prof. Dr. Aurik Gustomo]]**: Dekan & Guru Besar Pengembangan SDM, School of Business and Management (SBM ITB).
+- **[[entities/djamari-chaniago|Jenderal TNI (Kehormatan) (Purn.) Djamari Chaniago]]**: Menteri Koordinator Bidang Politik dan Keamanan Republik Indonesia (2025–2026).
+- **[[entities/fadli-zon|Prof. (Hon.) Dr. Fadli Zon, S.S., M.Sc.]]**: Menteri Kebudayaan Republik Indonesia.
+- **[[entities/tatacipta-dirgantara|Prof. Dr. Ir. Tatacipta Dirgantara, M.T., IPU, ASEAN Eng.]]**: Rektor Institut Teknologi Bandung (ITB) 2025–2030.
 
 ---
 

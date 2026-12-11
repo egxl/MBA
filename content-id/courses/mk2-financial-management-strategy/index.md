@@ -3,7 +3,7 @@ title: "MK 2: Financial Management and Strategy"
 course: "Financial Management and Strategy"
 course_code: "MK2"
 type: "course-overview"
-source_hash: "3c9462363e56"
+source_hash: "ebb05e800322"
 tags:
   - MK2
   - financial-management
@@ -36,6 +36,11 @@ tags:
     </div>
   </div>
 </div>
+
+> [!TIP] Portal Kelas Resmi
+>
+> - **Google Classroom**: [Buka Tugas &amp; Aliran Kelas MK 2](https://classroom.google.com/u/1/c/ODc3MjM3ODY3MjIw)
+> - **Repositori Drive Kelas**: [Jelajahi Folder Drive MK 2](https://drive.google.com/drive/folders/1d5FV6Gyb0D-Zc4i4oIAtV7xcV_kEFWcL4TJ8yGV0NN_rcYeqT0NsJlDJTTIf9WtHw_xda9y3?authuser=1)
 
 ## 🗺️ Kurikulum 14 Minggu & Matriks Satelit
 

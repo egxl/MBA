@@ -2,6 +2,7 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 import style from "./styles/footer.scss"
 import { FullSlug, joinSegments, pathToRoot } from "../util/path"
 import { portalI18n } from "../i18n/portal"
+import { getLocaleRootPath } from "../util/locale"
 
 interface Options {
   links?: Record<string, string>
@@ -16,7 +17,10 @@ export default ((opts?: Options) => {
     const links = opts?.links ?? {}
     const entries = Object.entries(links)
 
-    const baseDir = pathToRoot((fileData?.slug ?? "") as FullSlug)
+    const baseDir =
+      fileData?.slug === "404"
+        ? getLocaleRootPath(cfg.baseUrl, cfg.locale)
+        : pathToRoot((fileData?.slug ?? "") as FullSlug)
     const easterEggHref = joinSegments(baseDir, "easter-egg")
 
     const creditTitle = opts?.title ?? p.footer.creditTitle

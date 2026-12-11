@@ -4,6 +4,7 @@ import style from "./styles/search.scss"
 import script from "./scripts/search.inline"
 import { classNames } from "../util/lang"
 import { i18n } from "../i18n"
+import { portalI18n } from "../i18n/portal"
 
 export interface SearchOptions {
   enablePreview: boolean
@@ -17,6 +18,7 @@ export default ((userOpts?: Partial<SearchOptions>) => {
   const Search: QuartzComponent = ({ displayClass, cfg }: QuartzComponentProps) => {
     const opts = { ...defaultOptions, ...userOpts }
     const searchPlaceholder = i18n(cfg.locale).components.search.searchBarPlaceholder
+    const p = portalI18n(cfg.locale)
     return (
       <div class={classNames(displayClass, "search")}>
         <button class="search-button">
@@ -39,7 +41,12 @@ export default ((userOpts?: Partial<SearchOptions>) => {
               aria-label={searchPlaceholder}
               placeholder={searchPlaceholder}
             />
-            <div class="search-layout" data-preview={opts.enablePreview}></div>
+            <div
+              class="search-layout"
+              data-preview={opts.enablePreview}
+              data-no-results-title={p.search.noResultsTitle}
+              data-no-results-hint={p.search.noResultsHint}
+            ></div>
           </div>
         </div>
       </div>

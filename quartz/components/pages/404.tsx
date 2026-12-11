@@ -1,10 +1,9 @@
 import { i18n } from "../../i18n"
+import { getLocaleRootPath } from "../../util/locale"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 
 const NotFound: QuartzComponent = ({ cfg }: QuartzComponentProps) => {
-  // If baseUrl contains a pathname after the domain, use this as the home link
-  const url = new URL(`https://${cfg.baseUrl ?? "example.com"}`)
-  const baseDir = url.pathname
+  const baseDir = getLocaleRootPath(cfg.baseUrl, cfg.locale)
 
   return (
     <article class="popover-hint">

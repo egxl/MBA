@@ -2,6 +2,7 @@ import { FullSlug, resolveRelative } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
 import { portalI18n } from "../i18n/portal"
+import { resolve404LocaleHref } from "../util/locale"
 // @ts-ignore
 import navDropdownScript from "./scripts/navdropdown.inline"
 import styles from "./styles/navdropdown.scss"
@@ -51,7 +52,10 @@ const NavDropdown: QuartzComponent = ({ fileData, displayClass, cfg }: QuartzCom
       >
         <ul class="nav-dropdown-list">
           {navItems.map((item) => {
-            const href = resolveRelative(fileData.slug!, item.slug as FullSlug)
+            const href =
+              fileData.slug === "404"
+                ? resolve404LocaleHref(cfg.baseUrl, cfg.locale, item.slug as FullSlug)
+                : resolveRelative(fileData.slug!, item.slug as FullSlug)
             const isActive = currentSlug.startsWith(item.prefix)
             const label = p.nav[item.key]
             return (

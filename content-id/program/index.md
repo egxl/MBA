@@ -1,7 +1,7 @@
 ---
 title: "Arsitektur & Tata Kelola Program"
 type: "hub"
-source_hash: "5f2437de4e5d"
+source_hash: "910a112e8cf7"
 tags:
   - program
   - architecture
@@ -37,6 +37,7 @@ $$\mathbf{LEARN \quad \boldsymbol{\cdot} \quad LEAD \quad \boldsymbol{\cdot} \qu
 | **[[program/action-learning-project\|Cetak Biru Action Learning Project (ALP)]]**                   | Analogi Tukang Bangunan, 6 tahap ber-gerbang SMART di 10 BUMN mitra, gerbang tonggak (M1–M3), Imersi BUMN, dan Proyek Sosial.                                                                          |
 | **[[program/alp/business-immersion-1/index\|Business Immersion 1 (Kunjungan Lapangan)]]**           | Dossier diagnostik angkatan di 10 BUMN mitra ($N = 385$), benchmarking lintas BUMN, dan perumusan masalah lapangan S&OP.                                                                               |
 | **[[program/academic-calendar\|Kalender Akademik & Sinkronisasi]]**                                 | Linimasa induk 16 minggu yang menyelaraskan mata kuliah inti, ujian (UTS M8, UAS M14), Kuliah Tamu CEO, gamifikasi, dan gerbang ALP.                                                                   |
+| **[[program/deadlines\|Radar Tenggat Akademik & Google Classroom]]**                                | Pelacak keluaran langsung Google Classroom yang mencakup tugas To-Do aktif, antrean Minggu 12, dan tautan pengumpulan lintas MK 1–MK 6.                                                                |
 | **[[program/faculty-directory\|Direktori Pengajar & Staf]]**                                        | Direktori lengkap Dosen Utama SBM ITB, pengajar pendamping, dan Asisten Mata Kuliah (beserta kontak langsung) untuk seluruh 6 mata kuliah inti.                                                        |
 | **[[rabuan/2026-10-20-anton-upi-dies-natalis-orasi\|Doktrin Komandan: Orasi Dies Natalis UPI 72]]** | Orasi kunci Komandan Program [[entities/anton-palaguna\|Marsma TNI Dr. Anton Palaguna]] tentang 7 langkah mesin perubahan perilaku P3MD, 9 nilai inti, dan tesis karakter _solo flight_.               |
 | **[[program/resource-inventory\|Inventaris Sumber Daya & Katalog Arsip Induk]]**                    | Katalog menyeluruh 31 repositori Google Drive, templat slide ALP, 10 dossier pleno Rabuan, matriks ujian komprehensif Tahap 1 (19 esai), keputusan tata kelola, dan perangkat lunak internal angkatan. |

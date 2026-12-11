@@ -394,6 +394,19 @@ describe("Split View Helpers", () => {
       const url = new URL("https://example.com/entities/unilever")
       assert.strictEqual(formatAsWikilink(url), "[[entities/unilever|unilever]]")
     })
+
+    test("strips /id locale prefix so copied wikilinks stay canonical", () => {
+      const url = new URL("https://example.com/id/concepts/ikigai#origin")
+      assert.strictEqual(formatAsWikilink(url, "Ikigai"), "[[concepts/ikigai#origin|Ikigai]]")
+      assert.strictEqual(
+        formatAsWikilink(new URL("https://example.com/id/entities/danantara"), "Danantara"),
+        "[[entities/danantara|Danantara]]",
+      )
+      assert.strictEqual(
+        formatAsWikilink(new URL("https://example.com/id/"), "Home"),
+        "[[index|Home]]",
+      )
+    })
   })
 
   describe("shouldShowContextMenu", () => {

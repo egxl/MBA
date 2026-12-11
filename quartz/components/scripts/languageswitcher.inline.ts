@@ -2,6 +2,7 @@ import {
   applyLanguagePreference,
   buildTargetHrefWithHash,
   LANG_STORAGE_KEY,
+  resolve404PairedPathname,
   resolveRootRedirectTarget,
 } from "./languageswitcher.helpers"
 
@@ -35,6 +36,13 @@ function setupLanguageSwitcher() {
       }
       const targetLang = link.dataset.targetLang
       applyLanguagePreference(typeof localStorage !== "undefined" ? localStorage : null, targetLang)
+
+      if (document.body.dataset.slug === "404" && (targetLang === "en" || targetLang === "id")) {
+        e.preventDefault()
+        const pairedPath = resolve404PairedPathname(window.location.pathname, targetLang)
+        window.location.assign(`${pairedPath}${window.location.search}${window.location.hash}`)
+        return
+      }
 
       const rawHref = link.getAttribute("href")
       if (!rawHref) return

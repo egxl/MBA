@@ -30,13 +30,32 @@ export function buildPairedLocaleHref(slug: FullSlug, currentLocale: LocaleCode)
 }
 
 /**
- * Normalizes a paired relative href for browser root-level paths cleanly (handles "." prefix).
+ * Returns `baseUrl` (protocol-free, no trailing slash) with `/id` appended when active locale is Indonesian.
  */
-export function normalizePairedHrefForBrowser(href: string): string {
-  if (href.startsWith("./") || href.startsWith("../")) {
-    return href
-  }
-  return `./${href}`
+export function getLocaleBaseUrl(baseUrl: string | undefined, locale?: string): string {
+  const cleanHost = (baseUrl ?? "example.com").replace(/^https?:\/\//i, "").replace(/\/+$/, "")
+  return getLocaleCode(locale) === "id" ? `${cleanHost}/id` : cleanHost
+}
+
+/**
+ * Returns the root pathname (always ending in `/`) for the active locale.
+ */
+export function getLocaleRootPath(baseUrl: string | undefined, locale?: string): string {
+  const pathname = new URL(`https://${getLocaleBaseUrl(baseUrl, locale)}`).pathname
+  return pathname.endsWith("/") ? pathname : `${pathname}/`
+}
+
+/**
+ * Resolves a navigation target href from the active locale root for 404 pages, avoiding double slashes.
+ */
+export function resolve404LocaleHref(
+  baseUrl: string | undefined,
+  locale: string | undefined,
+  targetSlug: FullSlug,
+): string {
+  const root = getLocaleRootPath(baseUrl, locale)
+  const rel = simplifySlug(targetSlug).replace(/^\/+/, "")
+  return rel ? `${root}${rel}` : root
 }
 
 /**
@@ -47,10 +66,9 @@ export function buildAlternateAbsoluteUrl(
   slug: FullSlug,
   targetLocale: LocaleCode,
 ): string | null {
-  if (!baseUrl) return null
+  if (!baseUrl || slug === "404") return null
   const cleanHost = baseUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "")
-  const safeSlug = (slug === "404" ? "index" : slug) as FullSlug
-  const simplified = simplifySlug(safeSlug)
+  const simplified = simplifySlug(slug)
   const relPath = simplified === "/" ? "" : simplified.replace(/^\/+/, "")
 
   if (targetLocale === "id") {
@@ -58,16 +76,4 @@ export function buildAlternateAbsoluteUrl(
   }
 
   return relPath ? `https://${cleanHost}/${relPath}` : `https://${cleanHost}/`
-}
-
-/**
- * Redirects to /id/ only when landing on the English root page and the user previously
- * selected Indonesian ("id") explicitly. Shared deep links always honor their URL.
- */
-export function shouldRedirectRootToId(
-  slug: string | undefined,
-  currentLocale: LocaleCode,
-  savedLang: string | null,
-): boolean {
-  return slug === "index" && currentLocale === "en" && savedLang === "id"
 }

@@ -4,6 +4,7 @@ import {
   applyLanguagePreference,
   buildTargetHrefWithHash,
   LANG_STORAGE_KEY,
+  resolve404PairedPathname,
   resolveRootRedirectTarget,
 } from "./languageswitcher.helpers"
 
@@ -41,5 +42,14 @@ describe("language switcher helpers", () => {
 
     applyLanguagePreference(mockStorage, "fr")
     assert.strictEqual(store.get(LANG_STORAGE_KEY), "en")
+  })
+
+  test("resolve404PairedPathname swaps /id prefix cleanly for arbitrary 404 paths", () => {
+    assert.strictEqual(resolve404PairedPathname("/courses/mk1/typo", "id"), "/id/courses/mk1/typo")
+    assert.strictEqual(resolve404PairedPathname("/id/courses/mk1/typo", "en"), "/courses/mk1/typo")
+    assert.strictEqual(resolve404PairedPathname("/id/", "en"), "/")
+    assert.strictEqual(resolve404PairedPathname("/id", "en"), "/")
+    assert.strictEqual(resolve404PairedPathname("/", "id"), "/id/")
+    assert.strictEqual(resolve404PairedPathname("/id/already", "id"), "/id/already")
   })
 })

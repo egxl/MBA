@@ -3,7 +3,7 @@ title: "MK 1: Organizational Behaviour & Managing People"
 course: "Organizational Behaviour & Managing People"
 course_code: "MK1"
 type: "course-overview"
-source_hash: "9c637a31c504"
+source_hash: "7418ff1fe6ab"
 tags:
   - MK1
   - organizational-behavior
@@ -35,6 +35,11 @@ tags:
     </div>
   </div>
 </div>
+
+> [!TIP] Portal Kelas Resmi
+>
+> - **Google Classroom**: [Buka Tugas &amp; Aliran Kelas MK 1](https://classroom.google.com/u/1/c/ODc3MjYzOTQ4OTQ1)
+> - **Repositori Drive Kelas**: [Jelajahi Folder Drive MK 1](https://drive.google.com/drive/folders/1jK0t1rAb_g0A7k3sQcHlNgURt0kdqHSys3w5fqnE90PQCrqdXOphc-z7Cl3gFsK2vBu2hqZ6?authuser=1)
 
 ## 🗺️ Kurikulum 14 Minggu & Matriks Satelit
 

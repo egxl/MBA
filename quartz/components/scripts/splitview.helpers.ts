@@ -241,7 +241,7 @@ export function sanitizeInternalUrl(rawHref: string, baseOrigin: string): URL {
  * Formats a clean internal URL and page title into an Obsidian/Quartz wikilink.
  */
 export function formatAsWikilink(url: URL, title?: string): string {
-  const slug = url.pathname.replace(/^\/+|\/+$/g, "")
+  const slug = url.pathname.replace(/^\/+|\/+$/g, "").replace(/^id(?:\/|$)/, "") || "index"
   const cleanTitle = (title || "").trim() || slug.split("/").pop() || "Link"
 
   if (url.hash) {

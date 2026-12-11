@@ -1,5 +1,5 @@
 import { normalizeRelativeURLs } from "../../util/path"
-import { fetchCanonical } from "./util"
+import { fetchCanonical, resolveCanonicalFetchUrl } from "./util"
 import {
   clampSplitRatio,
   determineLinkInterception,
@@ -75,6 +75,7 @@ function wireInteractiveElements(container: HTMLElement) {
   const svgCheck =
     '<svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true"><path fill-rule="evenodd" fill="rgb(63, 185, 80)" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"></path></svg>'
 
+  const copyLabel = document.getElementById("split-pane")?.dataset.copyAria || "Copy source"
   const preEls = container.querySelectorAll("pre")
   preEls.forEach((pre) => {
     if (pre.querySelector(".clipboard-button")) return
@@ -87,7 +88,7 @@ function wireInteractiveElements(container: HTMLElement) {
       button.className = "clipboard-button"
       button.type = "button"
       button.innerHTML = svgCopy
-      button.setAttribute("aria-label", "Copy source")
+      button.setAttribute("aria-label", copyLabel)
       button.addEventListener("click", () => {
         navigator.clipboard.writeText(source).then(
           () => {
@@ -148,9 +149,10 @@ async function loadConcept(url: URL, pushHistory = true) {
     if (!res || !res.ok) {
       throw new Error(`Failed to load ${url.pathname}`)
     }
+    const effectiveUrl = resolveCanonicalFetchUrl(url, res.url)
     const htmlText = await res.text()
     const doc = getParser().parseFromString(htmlText, "text/html")
-    normalizeRelativeURLs(doc, url)
+    normalizeRelativeURLs(doc, effectiveUrl)
 
     // Extract title
     const articleTitle =
@@ -220,13 +222,13 @@ async function loadConcept(url: URL, pushHistory = true) {
 
     document.dispatchEvent(
       new CustomEvent("splitviewloaded", {
-        detail: { url: url.toString(), container: bodyEl },
+        detail: { url: effectiveUrl.toString(), container: bodyEl },
       }),
     )
 
     if (pushHistory) {
       historyManager.push({
-        url: url.toString(),
+        url: effectiveUrl.toString(),
         title: articleTitle,
         scrollTop: 0,
       })
@@ -235,8 +237,8 @@ async function loadConcept(url: URL, pushHistory = true) {
     updateHistoryButtons()
 
     // Scroll to anchor or top
-    if (url.hash) {
-      const targetAnchor = `#split-${decodeURIComponent(url.hash.slice(1))}`
+    if (effectiveUrl.hash) {
+      const targetAnchor = `#split-${decodeURIComponent(effectiveUrl.hash.slice(1))}`
       const targetEl = bodyEl.querySelector(targetAnchor) as HTMLElement | null
       if (targetEl) {
         bodyEl.scroll({ top: targetEl.offsetTop - 16, behavior: "instant" })
